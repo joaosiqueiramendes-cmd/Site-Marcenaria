@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questionário – Orçamento e Projeto de Marcenaria</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f0ea;
+      color: #2f2f2f;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #5c3d2e, #a6784b);
+      color: white;
+      padding: 35px 25px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    form {
+      padding: 30px;
+    }
+
+    section {
+      margin-bottom: 35px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    h2 {
+      color: #5c3d2e;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .options label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      background: #5c3d2e;
+      color: white;
+      border: none;
+      padding: 16px;
+      font-size: 17px;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #8a5f3c;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #666;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+      }
+
+      form {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Questionário de Marcenaria</h1>
+      <p>Orçamento e Projeto de Marcenaria</p>
+    </header>
+
+    <form id="formulario">
+      <section>
+        <h2>Informações do Cliente</h2>
+
+        <label>Nome completo:</label>
+        <input type="text" id="nome" required>
+
+        <label>Telefone / WhatsApp:</label>
+        <input type="tel" id="telefone" required>
+
+        <label>E-mail:</label>
+        <input type="email" id="email">
+
+        <label>Cidade e bairro:</label>
+        <input type="text" id="cidade">
+      </section>
+
+      <section>
+        <h2>Sobre o Projeto</h2>
+
+        <label>Qual ambiente deseja mobiliar?</label>
+        <div class="options">
+          <label><input type="checkbox" name="ambiente" value="Cozinha"> Cozinha</label>
+          <label><input type="checkbox" name="ambiente" value="Quarto"> Quarto</label>
+          <label><input type="checkbox" name="ambiente" value="Closet"> Closet</label>
+          <label><input type="checkbox" name="ambiente" value="Sala"> Sala</label>
+          <label><input type="checkbox" name="ambiente" value="Banheiro"> Banheiro</label>
+          <label><input type="checkbox" name="ambiente" value="Escritório"> Escritório</label>
+          <label><input type="checkbox" name="ambiente" value="Área Gourmet"> Área Gourmet</label>
+        </div>
+
+        <label>Outro ambiente:</label>
+        <input type="text" id="outroAmbiente">
+
+        <label>O imóvel é:</label>
+        <select id="imovel">
+          <option value="">Selecione</option>
+          <option>Casa</option>
+          <option>Apartamento</option>
+          <option>Comercial</option>
+          <option>Outro</option>
+        </select>
+
+        <label>Você já possui medidas do ambiente?</label>
+        <select id="medidas">
+          <option value="">Selecione</option>
+          <option>Sim</option>
+          <option>Não</option>
+        </select>
+
+        <label>Já possui projeto arquitetônico ou referência?</label>
+        <select id="referencia">
+          <option value="">Selecione</option>
+          <option>Sim</option>
+          <option>Não</option>
+        </select>
+
+        <label>Caso tenha, descreva ou informe que enviará posteriormente:</label>
+        <textarea id="descricaoReferencia"></textarea>
+      </section>
+
+      <section>
+        <h2>Estilo e Preferências</h2>
+
+        <label>Qual estilo você prefere?</label>
+        <select id="estilo">
+          <option value="">Selecione</option>
+          <option>Moderno</option>
+          <option>Clássico</option>
+          <option>Minimalista</option>
+          <option>Industrial</option>
+          <option>Rústico</option>
+          <option>Outro</option>
+        </select>
+
+        <label>Quais cores deseja utilizar?</label>
+        <input type="text" id="cores">
+
+        <label>Qual tipo de acabamento prefere?</label>
+        <select id="acabamento">
+          <option value="">Selecione</option>
+          <option>Fosco</option>
+          <option>Brilho</option>
+          <option>Amadeirado</option>
+          <option>Laqueado</option>
+          <option>Não sei</option>
+        </select>
+
+        <label>Deseja incluir iluminação LED?</label>
+        <select id="led">
+          <option value="">Selecione</option>
+          <option>Sim</option>
+          <option>Não</option>
+        </select>
+
+        <label>Qual material prefere?</label>
+        <select id="material">
+          <option value="">Selecione</option>
+          <option>MDF</option>
+          <option>MDP</option>
+          <option>Madeira Maciça</option>
+          <option>Não sei / Preciso de orientação</option>
+        </select>
+      </section>
+
+      <section>
+        <h2>Orçamento e Prazo</h2>
+
+        <label>Qual faixa de investimento prevista para o projeto?</label>
+        <select id="investimento">
+          <option value="">Selecione</option>
+          <option>Até R$ 5.000</option>
+          <option>R$ 5.000 a R$ 10.000</option>
+          <option>R$ 10.000 a R$ 20.000</option>
+          <option>Acima de R$ 20.000</option>
+        </select>
+
+        <label>Quando pretende iniciar o projeto?</label>
+        <select id="inicio">
+          <option value="">Selecione</option>
+          <option>Imediatamente</option>
+          <option>Em até 30 dias</option>
+          <option>Em até 3 meses</option>
+          <option>Apenas pesquisando orçamento</option>
+        </select>
+
+        <label>Precisa de montagem e instalação?</label>
+        <select id="instalacao">
+          <option value="">Selecione</option>
+          <option>Sim</option>
+          <option>Não</option>
+        </select>
+      </section>
+
+      <section>
+        <h2>Informações Adicionais</h2>
+
+        <label>Existe alguma observação importante sobre o projeto?</label>
+        <textarea id="observacoes"></textarea>
+      </section>
+
+      <section>
+        <h2>Envio de Referências</h2>
+
+        <label>Deseja enviar fotos ou referências do projeto?</label>
+        <select id="fotos">
+          <option value="">Selecione</option>
+          <option>Sim</option>
+          <option>Não</option>
+        </select>
+
+        <p>Caso sim, envie posteriormente pelo WhatsApp ou e-mail.</p>
+      </section>
+
+      <button type="button" onclick="enviarWhatsApp()">Enviar respostas pelo WhatsApp</button>
+      <p class="footer-note">Obrigado por responder! Seu orçamento será analisado e entraremos em contato em breve.</p>
+    </form>
+  </div>
+
+  <script>
+    function getCheckboxes(name) {
+      return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked'))
+        .map(el => el.value)
+        .join(', ');
+    }
+
+    function enviarWhatsApp() {
+      const telefoneEmpresa = "5547999999999"; // Troque pelo número da empresa.
+
+      const mensagem =
+        "Olá! Seguem minhas respostas para orçamento de marcenaria:%0A%0A" +
+        "*Nome:* " + document.getElementById("nome").value + "%0A" +
+        "*Telefone:* " + document.getElementById("telefone").value + "%0A" +
+        "*E-mail:* " + document.getElementById("email").value + "%0A" +
+        "*Cidade/Bairro:* " + document.getElementById("cidade").value + "%0A%0A" +
+
+        "*Ambiente:* " + getCheckboxes("ambiente") + " " + document.getElementById("outroAmbiente").value + "%0A" +
+        "*Imóvel:* " + document.getElementById("imovel").value + "%0A" +
+        "*Possui medidas:* " + document.getElementById("medidas").value + "%0A" +
+        "*Possui projeto/referência:* " + document.getElementById("referencia").value + "%0A" +
+        "*Descrição/referência:* " + document.getElementById("descricaoReferencia").value + "%0A%0A" +
+
+        "*Estilo:* " + document.getElementById("estilo").value + "%0A" +
+        "*Cores:* " + document.getElementById("cores").value + "%0A" +
+        "*Acabamento:* " + document.getElementById("acabamento").value + "%0A" +
+        "*LED:* " + document.getElementById("led").value + "%0A" +
+        "*Material:* " + document.getElementById("material").value + "%0A%0A" +
+
+        "*Investimento:* " + document.getElementById("investimento").value + "%0A" +
+        "*Início:* " + document.getElementById("inicio").value + "%0A" +
+        "*Montagem/instalação:* " + document.getElementById("instalacao").value + "%0A%0A" +
+
+        "*Observações:* " + document.getElementById("observacoes").value + "%0A" +
+        "*Deseja enviar fotos:* " + document.getElementById("fotos").value;
+
+      window.open("https://wa.me/" + telefoneEmpresa + "?text=" + mensagem, "_blank");
+    }
+  </script>
+</body>
+</html>
